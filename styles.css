@@ -1,0 +1,370 @@
+/* ============================================================
+   APA 7 Reference Checker — Task Pane Styles
+   Office Fluent Design Language
+   ============================================================ */
+
+/* Reset & base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #faf9f8;
+  color: #323130;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0 0 60px 0;
+}
+
+/* ---- Header ---- */
+.app-header {
+  background: #0078d4;
+  color: #fff;
+  padding: 14px 16px 12px;
+}
+
+.app-header h1 {
+  margin: 0 0 2px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255,255,255,0.82);
+}
+
+/* ---- Controls ---- */
+.controls {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #edebe9;
+  background: #fff;
+}
+
+.ms-Button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: 400;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.ms-Button--primary {
+  background: #0078d4;
+  color: #fff;
+  border-color: #0078d4;
+}
+.ms-Button--primary:hover { background: #106ebe; border-color: #106ebe; }
+.ms-Button--primary:active { background: #005a9e; border-color: #005a9e; }
+.ms-Button--primary:disabled { background: #c8c6c4; border-color: #c8c6c4; cursor: not-allowed; }
+
+.ms-Button:not(.ms-Button--primary) {
+  background: #fff;
+  color: #323130;
+  border-color: #8a8886;
+}
+.ms-Button:not(.ms-Button--primary):hover { background: #f3f2f1; }
+.ms-Button:not(.ms-Button--primary):active { background: #edebe9; }
+
+/* ---- Status bar ---- */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #f3f2f1;
+  border-bottom: 1px solid #edebe9;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.stat { font-weight: 600; }
+.error-stat   { color: #a4262c; }
+.warning-stat { color: #835b00; }
+.verified-stat{ color: #107c10; }
+.total-stat   { color: #605e5c; font-weight: 400; }
+.stat-sep     { color: #c8c6c4; }
+
+/* ---- Progress ---- */
+.progress {
+  padding: 10px 16px 6px;
+  background: #fff;
+  border-bottom: 1px solid #edebe9;
+}
+
+.progress-bar {
+  height: 4px;
+  background: #edebe9;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #0078d4;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.progress-label {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #605e5c;
+}
+
+/* ---- Results container ---- */
+.results-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+/* ---- Empty state ---- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+  color: #605e5c;
+}
+
+.empty-icon {
+  font-size: 40px;
+  margin-bottom: 14px;
+  opacity: 0.7;
+}
+
+.empty-state p { margin: 4px 0; }
+.hint { color: #a19f9d; font-size: 12px; margin-top: 8px !important; }
+
+/* ---- Reference result card ---- */
+.ref-card {
+  border-left: 4px solid #edebe9;
+  margin: 0 12px 10px;
+  background: #fff;
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+
+.ref-card:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+
+.ref-card.has-errors   { border-left-color: #a4262c; }
+.ref-card.has-warnings { border-left-color: #835b00; }
+.ref-card.verified     { border-left-color: #107c10; }
+.ref-card.unverified   { border-left-color: #8a8886; }
+
+/* Card header */
+.ref-card-header {
+  padding: 10px 12px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ref-card-header:hover { background: #faf9f8; }
+
+.ref-status-icon {
+  font-size: 14px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.ref-snippet {
+  font-size: 12px;
+  color: #323130;
+  flex: 1;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.ref-type-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: #8a8886;
+  border-radius: 2px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.type-journal  { background: #0078d4; }
+.type-book     { background: #8764b8; }
+.type-chapter  { background: #038387; }
+.type-website  { background: #ca5010; }
+.type-unknown  { background: #8a8886; }
+
+/* Card body (collapsible) */
+.ref-card-body {
+  padding: 0 12px 10px;
+}
+
+/* Issues list */
+.issues-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.issue-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid #f3f2f1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.issue-item:last-child { border-bottom: none; }
+
+.issue-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+.issue-text { flex: 1; color: #323130; }
+.issue-field { font-weight: 600; color: #323130; }
+.issue-msg   { color: #605e5c; }
+.issue-suggestion {
+  display: block;
+  font-size: 11px;
+  color: #107c10;
+  margin-top: 2px;
+  font-style: italic;
+}
+
+.severity-error   .issue-icon { color: #a4262c; }
+.severity-warning .issue-icon { color: #835b00; }
+.severity-info    .issue-icon { color: #0078d4; }
+
+/* CrossRef verification badge */
+.crossref-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.crossref-badge.verified   { background: #dff6dd; color: #107c10; }
+.crossref-badge.unverified { background: #fdf6d3; color: #835b00; }
+.crossref-badge.error      { background: #fde7e9; color: #a4262c; }
+.crossref-badge.pending    { background: #f3f2f1; color: #605e5c; }
+
+/* Action buttons row */
+.card-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.btn-fix {
+  font-size: 12px;
+  padding: 4px 10px;
+  background: #0078d4;
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-fix:hover { background: #106ebe; }
+
+.btn-jump {
+  font-size: 12px;
+  padding: 4px 10px;
+  background: #fff;
+  color: #323130;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.btn-jump:hover { background: #f3f2f1; }
+
+/* Mismatch detail (CrossRef diff) */
+.crossref-mismatches {
+  background: #fdf6d3;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.crossref-mismatches h4 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #835b00;
+}
+
+.mismatch-row {
+  font-size: 11px;
+  color: #605e5c;
+  margin-bottom: 3px;
+}
+
+.mismatch-field { font-weight: 600; color: #323130; }
+.mismatch-found { color: #a4262c; text-decoration: line-through; }
+.mismatch-expected { color: #107c10; }
+
+/* ---- Utilities ---- */
+.hidden { display: none !important; }
+
+/* ---- Footer ---- */
+.app-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 16px;
+  background: #f3f2f1;
+  border-top: 1px solid #edebe9;
+  font-size: 11px;
+  color: #a19f9d;
+  text-align: center;
+}
+
+.app-footer a { color: #0078d4; text-decoration: none; }
+.app-footer a:hover { text-decoration: underline; }
+
+/* ---- No references found ---- */
+.no-refs-msg {
+  padding: 20px 24px;
+  text-align: center;
+  color: #605e5c;
+  font-size: 13px;
+}
+
+.no-refs-msg strong { display: block; margin-bottom: 6px; color: #323130; }
